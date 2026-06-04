@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>川西AXIS整体院 LINE AI CRM 機能説明書</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#f8fafc;color:#1a202c;font-size:14px;}
+
+/* NAV */
+.top-nav{background:#0f172a;color:#fff;padding:0;position:sticky;top:0;z-index:100;display:flex;align-items:center;}
+.nav-logo{padding:12px 20px;display:flex;align-items:center;gap:10px;border-right:1px solid rgba(255,255,255,0.1);}
+.nav-logo-icon{width:28px;height:28px;background:#06C755;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;}
+.nav-logo-text{font-size:13px;font-weight:700;}
+.nav-logo-sub{font-size:10px;color:rgba(255,255,255,0.5);}
+.nav-links{display:flex;overflow-x:auto;padding:0 8px;}
+.nav-link{padding:14px 12px;font-size:11px;color:rgba(255,255,255,0.6);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.15s;}
+.nav-link:hover,.nav-link.active{color:#06C755;border-bottom-color:#06C755;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;padding:40px 24px;text-align:center;}
+.hero-eyebrow{font-size:11px;color:#06C755;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-size:28px;font-weight:800;line-height:1.3;margin-bottom:12px;}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;max-width:600px;margin:0 auto 20px;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.hero-badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:5px 14px;border-radius:20px;font-size:11px;color:rgba(255,255,255,0.8);}
+
+/* INDEX */
+.index-section{background:#fff;border-bottom:1px solid #e2e8f0;padding:20px 24px;}
+.index-title{font-size:13px;font-weight:700;color:#64748b;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+.index-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid #f1f5f9;transition:all 0.15s;}
+.index-item:hover{background:#f0fdf4;border-color:#86efac;}
+.index-num{width:20px;height:20px;background:#0f172a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;}
+.index-item-text{font-size:11px;font-weight:600;color:#1a202c;}
+.index-icon{font-size:14px;}
+
+/* FEATURE SECTIONS */
+.feature{padding:32px 24px;border-bottom:1px solid #e2e8f0;background:#fff;margin-bottom:8px;}
+.feature:nth-child(even){background:#fafbfc;}
+.feature-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;}
+.feature-num{width:40px;height:40px;background:#0f172a;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;}
+.feature-icon{font-size:28px;flex-shrink:0;}
+.feature-meta{flex:1;}
+.feature-title{font-size:20px;font-weight:800;color:#1a202c;margin-bottom:4px;}
+.feature-tagline{font-size:13px;color:#64748b;line-height:1.6;}
+.feature-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.ftag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;}
+.ftag-green{background:#dcfce7;color:#15803d;}
+.ftag-blue{background:#dbeafe;color:#1d4ed8;}
+.ftag-amber{background:#fef3c7;color:#b45309;}
+.ftag-purple{background:#f3e8ff;color:#7c3aed;}
+
+/* FLOW */
+.flow-section{margin-bottom:24px;}
+.flow-title{font-size:13px;font-weight:700;color:#374151;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.flow-title::before{content:'';display:block;width:3px;height:14px;background:#06C755;border-radius:2px;}
+.flow-steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:16px;}
+.flow-step{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;}
+.flow-step-num{width:22px;height:22px;background:#06C755;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;}
+.flow-step-text{font-size:12px;font-weight:600;color:#1a202c;}
+.flow-step-sub{font-size:10px;color:#64748b;margin-top:1px;}
+.flow-arrow{color:#94a3b8;font-size:16px;font-weight:700;}
+.flow-step.highlight{background:#f0fdf4;border-color:#86efac;}
+.flow-step.ai-step{background:#eff6ff;border-color:#bfdbfe;}
+
+/* SCENARIO */
+.scenario{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:12px;}
+.scenario-title{font-size:13px;font-weight:700;color:#1a202c;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.scenario-box{background:#fff;border-radius:8px;padding:12px;border:1px solid #e2e8f0;}
+.scenario-box-title{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+.scenario-content{font-size:12px;color:#1a202c;line-height:1.7;}
+
+/* LINE MOCKUP */
+.line-mockup{background:#95b5c0;border-radius:12px;overflow:hidden;max-width:280px;}
+.line-hdr{background:#06C755;padding:8px 12px;display:flex;align-items:center;gap:8px;}
+.line-name{color:#fff;font-size:12px;font-weight:700;}
+.line-body{padding:10px;display:flex;flex-direction:column;gap:6px;}
+.lm{display:flex;gap:6px;align-items:flex-end;}
+.lm.r{flex-direction:row-reverse;}
+.lbubble{max-width:80%;padding:7px 10px;border-radius:10px;font-size:11px;line-height:1.5;}
+.lm.l .lbubble{background:#fff;color:#1a1a1a;border-radius:2px 10px 10px 10px;}
+.lm.r .lbubble{background:#DCF8C6;color:#1a1a1a;border-radius:10px 2px 10px 10px;}
+.lava{width:24px;height:24px;background:#06C755;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;flex-shrink:0;}
+.ai-label{background:#dbeafe;color:#1d4ed8;font-size:9px;padding:1px 5px;border-radius:3px;margin-bottom:2px;display:inline-block;font-weight:700;}
+
+/* EFFECT BOX */
+.effect-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.effect-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center;}
+.effect-before{font-size:11px;color:#94a3b8;margin-bottom:4px;}
+.effect-arrow{font-size:18px;margin-bottom:4px;}
+.effect-after{font-size:16px;font-weight:800;color:#15803d;}
+.effect-label{font-size:10px;color:#64748b;margin-top:4px;}
+
+/* DETAIL LIST */
+.detail-list{display:flex;flex-direction:column;gap:8px;}
+.detail-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#f8fafc;border-radius:8px;border-left:3px solid #06C755;}
+.detail-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.detail-text{font-size:12px;color:#1a202c;line-height:1.7;flex:1;}
+.detail-text strong{color:#0f172a;}
+
+/* NOTE BOX */
+.note{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px;margin-top:12px;font-size:12px;color:#92400e;line-height:1.6;}
+.note-title{font-weight:700;margin-bottom:4px;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+/* STEP-BY-STEP */
+.steps-list{display:flex;flex-direction:column;gap:0;}
+.step-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #f1f5f9;}
+.step-item:last-child{border-bottom:none;}
+.step-circle{width:30px;height:30px;border-radius:50%;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:2px;}
+.step-content{flex:1;}
+.step-title{font-size:13px;font-weight:700;color:#1a202c;margin-bottom:3px;}
+.step-desc{font-size:12px;color:#475569;line-height:1.6;}
+.step-result{font-size:11px;background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:6px;margin-top:6px;display:inline-block;font-weight:600;}
+
+/* INVOICE PREVIEW */
+.inv-mini{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;font-size:11px;}
+.inv-mini-title{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;}
+.inv-badge{background:#dcfce7;color:#15803d;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700;}
+.inv-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #f8fafc;}
+.inv-row:last-child{border-bottom:none;font-weight:700;padding-top:6px;}
+.inv-check{display:flex;flex-direction:column;gap:4px;margin-top:8px;}
+.inv-check-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#15803d;}
+
+/* FOOTER */
+.footer{background:#0f172a;color:rgba(255,255,255,0.5);padding:24px;text-align:center;font-size:12px;}
+.footer strong{color:#fff;}
+
+@media print {
+  .top-nav,.index-section{display:none;}
+  .feature{page-break-inside:avoid;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="top-nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">L</div>
+    <div><div class="nav-logo-text">LINE AI CRM</div><div class="nav-logo-sub">川西AXIS整体院 機能説明書</div></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link" onclick="scrollTo('f1')">① ファネル分析</div>
+    <div class="nav-link" onclick="scrollTo('f2')">② 予約管理</div>
+    <div class="nav-link" onclick="scrollTo('f3')">③ LINEチャット</div>
+    <div class="nav-link" onclick="scrollTo('f4')">④ 顧客管理</div>
+    <div class="nav-link" onclick="scrollTo('f5')">⑤ 請求書</div>
+    <div class="nav-link" onclick="scrollTo('f6')">⑥ ステップ配信</div>
+    <div class="nav-link" onclick="scrollTo('f7')">⑦ セグメント配信</div>
+    <div class="nav-link" onclick="scrollTo('f8')">⑧ オートメーション</div>
+    <div class="nav-link" onclick="scrollTo('f9')">⑨ AI LP生成</div>
+    <div class="nav-link" onclick="scrollTo('f10')">⑩ 商品販売ページ</div>
+    <div class="nav-link" onclick="scrollTo('f11')">⑪ 請求・決済</div>
+    <div class="nav-link" onclick="scrollTo('f12')">⑫ 定期券・回数券</div>
+    <div class="nav-link" onclick="scrollTo('f13')">⑬ 設定</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">川西AXIS整体院 × LINE AI CRM</div>
+  <div class="hero-title">各機能の使い方・動き方<br>完全説明書</div>
+  <div class="hero-sub">デモ画面で見た機能が「実際にどう動くのか」を、患者様とのやりとりシナリオを交えて分かりやすく説明します。</div>
+  <div class="hero-badges">
+    <div class="hero-badge">🤖 Claude AI搭載</div>
+    <div class="hero-badge">💬 LINE連携</div>
+    <div class="hero-badge">💳 Stripe決済</div>
+    <div class="hero-badge">🧾 インボイス対応</div>
+    <div class="hero-badge">📊 全13機能</div>
+  </div>
+</div>
+
+<!-- INDEX -->
+<div class="index-section">
+  <div class="index-title">目次 — 機能一覧</div>
+  <div class="index-grid">
+    <div class="index-item" onclick="scrollTo('f1')"><div class="index-icon">📊</div><div class="index-item-text">① ファネル分析</div></div>
+    <div class="index-item" onclick="scrollTo('f2')"><div class="index-icon">📋</div><div class="index-item-text">② 予約管理</div></div>
+    <div class="index-item" onclick="scrollTo('f3')"><div class="index-icon">💬</div><div class="index-item-text">③ LINEチャット受付</div></div>
+    <div class="index-item" onclick="scrollTo('f4')"><div class="index-icon">👥</div><div class="index-item-text">④ 顧客管理</div></div>
+    <div class="index-item" onclick="scrollTo('f5')"><div class="index-icon">🧾</div><div class="index-item-text">⑤ 領収書・請求書</div></div>
+    <div class="index-item" onclick="scrollTo('f6')"><div class="index-icon">🔁</div><div class="index-item-text">⑥ ステップ配信</div></div>
+    <div class="index-item" onclick="scrollTo('f7')"><div class="index-icon">🎯</div><div class="index-item-text">⑦ セグメント配信</div></div>
+    <div class="index-item" onclick="scrollTo('f8')"><div class="index-icon">⚡</div><div class="index-item-text">⑧ オートメーション</div></div>
+    <div class="index-item" onclick="scrollTo('f9')"><div class="index-icon">🪄</div><div class="index-item-text">⑨ AI LP生成</div></div>
+    <div class="index-item" onclick="scrollTo('f10')"><div class="index-icon">🛍️</div><div class="index-item-text">⑩ 商品販売ページ</div></div>
+    <div class="index-item" onclick="scrollTo('f11')"><div class="index-icon">💳</div><div class="index-item-text">⑪ 請求・決済管理</div></div>
+    <div class="index-item" onclick="scrollTo('f12')"><div class="index-icon">🔄</div><div class="index-item-text">⑫ 定期券・回数券</div></div>
+    <div class="index-item" onclick="scrollTo('f13')"><div class="index-icon">⚙️</div><div class="index-item-text">⑬ 設定</div></div>
+  </div>
+</div>
+
+<!-- ===== F1: FUNNEL ===== -->
+<div class="feature" id="f1">
+  <div class="feature-hdr">
+    <div class="feature-num">1</div>
+    <div class="feature-icon">📊</div>
+    <div class="feature-meta">
+      <div class="feature-title">ファネル分析</div>
+      <div class="feature-tagline">「どの患者様が、今どのステージにいるか」を一目で把握。AIがボトルネックを自動検出して次のアクションを提案します。</div>
+      <div class="feature-tags"><span class="ftag ftag-blue">AIボトルネック検出</span><span class="ftag ftag-green">リアルタイム更新</span></div>
+    </div>
+  </div>
+
+  <div class="effect-grid">
+    <div class="effect-card"><div class="effect-before">以前：どこで患者様が離れてるか分からない</div><div class="effect-arrow">↓</div><div class="effect-after">数字で把握</div><div class="effect-label">ファネル各段階の転換率</div></div>
+    <div class="effect-card"><div class="effect-before">以前：次にすべきことが分からない</div><div class="effect-arrow">↓</div><div class="effect-after">AIが提案</div><div class="effect-label">具体的なアクションを自動提示</div></div>
+    <div class="effect-card"><div class="effect-before">以前：手動で集計・分析</div><div class="effect-arrow">↓</div><div class="effect-after">自動集計</div><div class="effect-label">毎日リアルタイムで更新</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">ファネルの5段階</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">🌱</div><div class="detail-text"><strong>LINE友達登録</strong>：LINEでアカウントを追加した人の総数。ここが集患の出発点。</div></div>
+        <div class="detail-item"><div class="detail-icon">💡</div><div class="detail-text"><strong>相談・返信あり</strong>：メッセージを送ってきた・返信してきた検討中の患者様。</div></div>
+        <div class="detail-item"><div class="detail-icon">🛒</div><div class="detail-text"><strong>初回来院済</strong>：実際に来院した患者様。転換率が業界平均と比較表示されます。</div></div>
+        <div class="detail-item"><div class="detail-icon">🔁</div><div class="detail-text"><strong>再来院（リピーター）</strong>：2回以上来院した患者様。LTV（生涯価値）の核心。</div></div>
+        <div class="detail-item"><div class="detail-icon">👑</div><div class="detail-text"><strong>定期会員</strong>：月額プラン・回数券で継続的に通っている患者様。最も安定した収益源。</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">AIボトルネック分析の動き方</div>
+      <div class="scenario">
+        <div class="scenario-title">🤖 実際のAI分析例（川西AXIS整体院）</div>
+        <div class="detail-list">
+          <div class="detail-item" style="border-left-color:#ef4444;"><div class="detail-icon">🔴</div><div class="detail-text"><strong>問題発見</strong>：「LINE登録→相談の転換率48.9%が業界平均62%を下回っています。初回自動メッセージの改善が有効です」</div></div>
+          <div class="detail-item" style="border-left-color:#f59e0b;"><div class="detail-icon">🟡</div><div class="detail-text"><strong>機会提示</strong>：「検討中23名への手動フォローを自動化すると、月+¥63,800の売上増が期待できます」</div></div>
+          <div class="detail-item" style="border-left-color:#22c55e;"><div class="detail-icon">🟢</div><div class="detail-text"><strong>好調確認</strong>：「初回→リピート転換率75%は業界平均52%を大幅に上回っています」</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F2: ORDERS ===== -->
+<div class="feature" id="f2">
+  <div class="feature-hdr">
+    <div class="feature-num">2</div>
+    <div class="feature-icon">📋</div>
+    <div class="feature-meta">
+      <div class="feature-title">予約管理</div>
+      <div class="feature-tagline">LINEから来た予約をAIが自動受付・登録。週間カレンダーで空き枠を可視化し、院長・スタッフが管理画面一つで全予約を把握できます。</div>
+      <div class="feature-tags"><span class="ftag ftag-green">自動登録</span><span class="ftag ftag-blue">週間カレンダー</span><span class="ftag ftag-amber">未処理アラート</span></div>
+    </div>
+  </div>
+
+  <div class="flow-title">予約が入ってから施術完了までの流れ</div>
+  <div class="flow-steps">
+    <div class="flow-step ai-step"><div class="flow-step-num">1</div><div><div class="flow-step-text">患者様がLINEで予約希望を送信</div><div class="flow-step-sub">「来週月曜に予約したい」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">2</div><div><div class="flow-step-text">AIが自動で内容を解析</div><div class="flow-step-sub">日時・施術内容を抽出（0.3秒）</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">3</div><div><div class="flow-step-text">管理画面に予約が自動登録</div><div class="flow-step-sub">「未処理」ステータスで表示</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">4</div><div><div class="flow-step-text">院長が「確認」ボタンを押す</div><div class="flow-step-sub">予約確定・患者様にLINE通知</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">5</div><div><div class="flow-step-text">施術前日にリマインド自動送信</div><div class="flow-step-sub">「明日10:00のご予約です」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">6</div><div><div class="flow-step-text">施術完了→領収書発行</div><div class="flow-step-sub">ボタン1つでLINE送付</div></div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">週間カレンダーの使い方</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">予約が入ると自動でカレンダーに表示</div><div class="step-desc">LINEから来た予約がリアルタイムでカレンダーに反映。手入力不要。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">VIP患者様は★マークで識別</div><div class="step-desc">定期会員・高LTV患者様はカレンダー上で色分け表示。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">空き枠をAIが自動で集患提案</div><div class="step-desc">「水曜15時に空きがあります。LINE配信で集患できます」とAIが提案。</div><div class="step-result">空き枠ゼロを目指せる</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">予約ステータスの種類</div>
+      <div class="detail-list">
+        <div class="detail-item" style="border-left-color:#f59e0b;"><div class="detail-icon">🟡</div><div class="detail-text"><strong>未処理</strong>：LINEから入ったがまだ確認していない予約。アラートで通知。</div></div>
+        <div class="detail-item" style="border-left-color:#3b82f6;"><div class="detail-icon">🔵</div><div class="detail-text"><strong>予約確定</strong>：院長が確認ボタンを押して確定した状態。患者様に自動通知済。</div></div>
+        <div class="detail-item" style="border-left-color:#22c55e;"><div class="detail-icon">🟢</div><div class="detail-text"><strong>完了</strong>：施術が終わった状態。領収書発行・決済処理に進めます。</div></div>
+        <div class="detail-item" style="border-left-color:#ef4444;"><div class="detail-icon">🔴</div><div class="detail-text"><strong>キャンセル</strong>：キャンセルされた予約。キャンセル率の集計に使われます。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F3: LINE CHAT ===== -->
+<div class="feature" id="f3">
+  <div class="feature-hdr">
+    <div class="feature-num">3</div>
+    <div class="feature-icon">💬</div>
+    <div class="feature-meta">
+      <div class="feature-title">LINEチャット受付（AI自動受付）</div>
+      <div class="feature-tagline">患者様がいつも通りLINEでメッセージを送るだけ。Claude AIが内容を解析して自動返信・予約登録まで行います。院長はLINEを確認するだけでOK。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">Claude AI</span><span class="ftag ftag-green">自動返信</span><span class="ftag ftag-blue">解析精度96%</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">実際のやりとりシナリオ</div>
+      <div class="line-mockup">
+        <div class="line-hdr"><div style="width:22px;height:22px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">A</div><div class="line-name">川西AXIS整体院</div></div>
+        <div class="line-body">
+          <div class="lm r"><div class="lbubble">こんにちは！最近腰が痛くて…来週予約できますか？骨盤矯正お願いしたいです</div></div>
+          <div class="lm l"><div class="lava">A</div><div><div class="ai-label">🤖 AI自動返信（即時）</div><div class="lbubble">田中さん、こんにちは！来週でしたら月・火・水・金・土に診ることができます。骨盤・骨格矯正（¥5,500）で承ります。ご希望の日時を教えてください！</div></div></div>
+          <div class="lm r"><div class="lbubble">月曜10時でお願いします。領収書もほしいです</div></div>
+          <div class="lm l"><div class="lava">A</div><div><div class="ai-label">🤖 AI自動受付完了</div><div class="lbubble">ありがとうございます！来週月曜10:00〜、骨盤・骨格矯正でご予約確定しました✅ 領収書は施術後にLINEでお送りします。前日にリマインドもお届けします！</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">AIが自動で読み取る内容</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">👤</div><div class="detail-text"><strong>顧客の特定</strong>：LINEアカウントから過去の来院履歴を自動照合。初回か既存患者かを判断。</div></div>
+        <div class="detail-item"><div class="detail-icon">📅</div><div class="detail-text"><strong>希望日時の抽出</strong>：「来週月曜」「午前中」などの自然な表現を正確に解釈。</div></div>
+        <div class="detail-item"><div class="detail-icon">🦴</div><div class="detail-text"><strong>施術内容の特定</strong>：「腰痛」「骨盤矯正」「産後ケア」などから最適なメニューを提案。</div></div>
+        <div class="detail-item"><div class="detail-icon">🧾</div><div class="detail-text"><strong>領収書の要否</strong>：「領収書ほしい」「インボイスで」などを自動検知してフラグ付与。</div></div>
+        <div class="detail-item"><div class="detail-icon">📊</div><div class="detail-text"><strong>管理画面への自動登録</strong>：解析完了と同時に予約管理画面に「未処理」で登録。</div></div>
+      </div>
+      <div class="note"><div class="note-title">⚠️ 院長がすること</div>管理画面で「確認」ボタンを押すだけ。AIの解析内容に誤りがあれば修正可能。AIへの信頼度は使い始めから徐々に上がります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F4: CUSTOMERS ===== -->
+<div class="feature" id="f4">
+  <div class="feature-hdr">
+    <div class="feature-num">4</div>
+    <div class="feature-icon">👥</div>
+    <div class="feature-meta">
+      <div class="feature-title">顧客管理</div>
+      <div class="feature-tagline">来院するたびに患者様のデータが自動更新。AIが症状・来院頻度・LTVを分析してタグを自動付与。「あの患者様、最近来てないな」が自動で分かります。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">AI自動タグ付与</span><span class="ftag ftag-green">LTV管理</span><span class="ftag ftag-amber">休眠検知</span></div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div>
+      <div class="flow-title">自動付与されるタグの種類</div>
+      <div class="detail-list">
+        <div class="detail-item" style="border-left-color:#22c55e;"><div class="detail-icon">🌱</div><div class="detail-text"><strong>新規</strong>：初回来院後に自動付与</div></div>
+        <div class="detail-item" style="border-left-color:#22c55e;"><div class="detail-icon">🔁</div><div class="detail-text"><strong>リピーター</strong>：2回以上来院で自動付与</div></div>
+        <div class="detail-item" style="border-left-color:#be185d;"><div class="detail-icon">👑</div><div class="detail-text"><strong>VIP</strong>：累計¥50,000超または5回以上</div></div>
+        <div class="detail-item" style="border-left-color:#ef4444;"><div class="detail-icon">😴</div><div class="detail-text"><strong>休眠</strong>：60日以上来院なしで自動付与</div></div>
+        <div class="detail-item" style="border-left-color:#3b82f6;"><div class="detail-icon">🔄</div><div class="detail-text"><strong>定期会員</strong>：月額プラン契約中</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">症状タグの種類（自動付与）</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">🦴</div><div class="detail-text"><strong>腰痛 / 肩こり / 頭痛</strong></div></div>
+        <div class="detail-item"><div class="detail-icon">🤰</div><div class="detail-text"><strong>産後ケア / マタニティ</strong></div></div>
+        <div class="detail-item"><div class="detail-icon">👶</div><div class="detail-text"><strong>赤ちゃん整体</strong></div></div>
+        <div class="detail-item"><div class="detail-icon">🧠</div><div class="detail-text"><strong>自律神経 / 顎関節 / 五十肩</strong></div></div>
+        <div class="detail-item"><div class="detail-icon">✨</div><div class="detail-text"><strong>美容鍼（ハリウッド式）</strong></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">LTV（生涯価値）の管理</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">来院ごとに累計が自動更新</div><div class="step-desc">施術料金が積み上がり、LTVバーで視覚化。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">VIP患者様を自動で識別</div><div class="step-desc">累計¥50,000超でVIPタグが自動付与され、優先対応フラグが立つ。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">休眠患者様へ自動フォロー</div><div class="step-desc">60日間来院なしで自動的に掘り起こしシナリオが起動。</div><div class="step-result">「来てないな」を見逃さない</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F5: INVOICE ===== -->
+<div class="feature" id="f5">
+  <div class="feature-hdr">
+    <div class="feature-num">5</div>
+    <div class="feature-icon">🧾</div>
+    <div class="feature-meta">
+      <div class="feature-title">領収書・請求書管理</div>
+      <div class="feature-tagline">施術後「PDF発行」ボタンを1回押すだけ。インボイス制度の6項目を全て自動記載した適格請求書をLINEで即時送付できます。</div>
+      <div class="feature-tags"><span class="ftag ftag-green">インボイス6項目対応</span><span class="ftag ftag-blue">LINE即時送付</span><span class="ftag ftag-amber">電磁的記録保存</span></div>
+    </div>
+  </div>
+
+  <div class="flow-steps" style="margin-bottom:20px;">
+    <div class="flow-step"><div class="flow-step-num">1</div><div><div class="flow-step-text">施術完了</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">2</div><div><div class="flow-step-text">「PDF発行」ボタンを押す</div><div class="flow-step-sub">たったこれだけ</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">3</div><div><div class="flow-step-text">6項目を自動記載してPDF生成</div><div class="flow-step-sub">数秒で完成</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">4</div><div><div class="flow-step-text">患者様のLINEに自動送付</div><div class="flow-step-sub">印刷不要・渡し忘れゼロ</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">5</div><div><div class="flow-step-text">電磁的記録として自動保存</div><div class="flow-step-sub">法令要件クリア</div></div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">インボイス制度 6項目の自動充足</div>
+      <div class="inv-mini">
+        <div class="inv-mini-title"><span>領収書（適格請求書）</span><span class="inv-badge">インボイス対応</span></div>
+        <div class="inv-check">
+          <div class="inv-check-item">✅ <strong>①</strong> 登録番号 T1234567890123（設定画面から自動転記）</div>
+          <div class="inv-check-item">✅ <strong>②</strong> 取引年月日（施術日を自動記録・転記）</div>
+          <div class="inv-check-item">✅ <strong>③</strong> 取引内容「骨盤・骨格矯正」（施術名から自動記載）</div>
+          <div class="inv-check-item">✅ <strong>④</strong> 税率区分・対価の額（10% 自動区分）</div>
+          <div class="inv-check-item">✅ <strong>⑤</strong> 消費税額 ¥500（自動計算・端数切捨て）</div>
+          <div class="inv-check-item">✅ <strong>⑥</strong> 宛名「田中 美咲 様」（顧客マスタから自動記載）</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">患者様が受け取るLINEメッセージ</div>
+      <div class="line-mockup">
+        <div class="line-hdr"><div style="width:22px;height:22px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">A</div><div class="line-name">川西AXIS整体院</div></div>
+        <div class="line-body">
+          <div class="lm l"><div class="lava">A</div><div><div class="lbubble">田中さん、本日はご来院ありがとうございました😊<br><br>領収書をお送りします。<br>📄 領収書_20250603_田中美咲様.pdf<br><br>次回のご予約もLINEでお気軽にどうぞ！</div></div></div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:10px;"><div class="note-title">💡 患者様のメリット</div>紙の領収書を保管しなくてよい。LINEトークに残るので確定申告・医療費控除にも使いやすい。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F6: STEP DELIVERY ===== -->
+<div class="feature" id="f6">
+  <div class="feature-hdr">
+    <div class="feature-num">6</div>
+    <div class="feature-icon">🔁</div>
+    <div class="feature-meta">
+      <div class="feature-title">ステップ配信</div>
+      <div class="feature-tagline">「初回来院→再来院→定期会員」へと患者様を育てる自動シナリオ。トリガーを設定するだけで、あとは全自動でLINEが送られます。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">AI自動生成</span><span class="ftag ftag-green">全自動配信</span><span class="ftag ftag-blue">複数シナリオ</span></div>
+    </div>
+  </div>
+
+  <div class="flow-title">「初回来院フォロー」シナリオの全体像</div>
+  <div class="flow-steps" style="flex-wrap:wrap;margin-bottom:20px;">
+    <div class="flow-step highlight"><div class="flow-step-num">1</div><div><div class="flow-step-text">予約確定</div><div class="flow-step-sub">トリガー発動</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">2</div><div><div class="flow-step-text">前日リマインド</div><div class="flow-step-sub">「明日10:00のご予約」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">3</div><div><div class="flow-step-text">施術後3日：AI体調確認</div><div class="flow-step-sub">「腰の調子はいかがですか？」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">4</div><div><div class="flow-step-text">2週間後：次回予約促進</div><div class="flow-step-sub">「次回のご予約はいかがですか？」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">5</div><div><div class="flow-step-text">回数券案内</div><div class="flow-step-sub">「お得な回数券のご案内」</div></div></div>
+  </div>
+
+  <div class="three-col">
+    <div class="scenario">
+      <div class="scenario-title">🏥 初回来院フォロー</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">即</div><div class="step-content"><div class="step-title">予約確定メッセージ</div><div class="step-desc">「ご予約ありがとうございます。当日はOHMIビル6階へ」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">前日</div><div class="step-content"><div class="step-title">リマインド送信</div><div class="step-desc">「明日10:00のご予約です。川西能勢口駅東口から徒歩1分」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+3日</div><div class="step-content"><div class="step-title">AI体調確認</div><div class="step-desc">施術部位に合わせたメッセージをAIが自動生成</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+14日</div><div class="step-content"><div class="step-title">再来院促進</div><div class="step-desc">「そろそろ次回のご予約はいかがでしょうか？」</div></div></div>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">😴 休眠患者様 掘り起こし</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">60日</div><div class="step-content"><div class="step-title">休眠検知・シナリオ起動</div><div class="step-desc">最終来院から60日経過で自動スタート</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">Day1</div><div class="step-content"><div class="step-title">AIパーソナルメッセージ</div><div class="step-desc">「高橋さん、最近お体の調子はいかがですか？肩こりが気になる季節ですね」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">Day3</div><div class="step-content"><div class="step-title">限定割引クーポン送付</div><div class="step-desc">「お久しぶり割引：次回10%OFF」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">Day7</div><div class="step-content"><div class="step-title">予約促進LP送付</div><div class="step-desc">LINEでワンタップ予約できるページを送付</div></div></div>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">👑 定期会員アップセル</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">5回</div><div class="step-content"><div class="step-title">5回来院完了でシナリオ起動</div><div class="step-desc">「○○さん、5回目のご来院ありがとうございます！」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+1日</div><div class="step-content"><div class="step-title">VIP認定メッセージ</div><div class="step-desc">「継続して通われているお客様に月額プランをご案内します」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+2日</div><div class="step-content"><div class="step-title">月額プラン案内LP送付</div><div class="step-desc">「月4回¥19,800（通常¥22,000）のお得なプランです」</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">LINE</div><div class="step-content"><div class="step-title">LINE内で申込完結</div><div class="step-desc">ボタンを押すだけでStripe定期課金が開始</div><div class="step-result">来院後に追加作業ゼロ</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F7: SEGMENT ===== -->
+<div class="feature" id="f7">
+  <div class="feature-hdr">
+    <div class="feature-num">7</div>
+    <div class="feature-icon">🎯</div>
+    <div class="feature-meta">
+      <div class="feature-title">セグメント配信</div>
+      <div class="feature-tagline">「腰痛の患者様だけ」「3ヶ月来ていない方だけ」など条件で絞り込んで、ピンポイントでLINEを一斉送信。AIが最適なメッセージ文章を自動生成します。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">AI文章生成</span><span class="ftag ftag-green">タグ絞り込み</span><span class="ftag ftag-amber">一括配信</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">使い方ステップ</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">絞り込み条件を選ぶ</div><div class="step-desc">症状タグ（腰痛・産後ケアなど）、ステータス（リピーター・休眠）、来院回数、累計購入額などで絞り込み。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">対象患者様を確認</div><div class="step-desc">「腰痛×リピーター = 12名」のように絞り込み結果が即時表示。チェックボックスで個別に除外も可能。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">「AIでメッセージ生成」ボタンを押す</div><div class="step-desc">Claude AIが対象患者様の特徴に合わせた最適なLINEメッセージを自動生成。</div><div class="step-result">文章を考える手間ゼロ</div></div></div>
+        <div class="step-item"><div class="step-circle">4</div><div class="step-content"><div class="step-title">「一括送信」ボタンを押す</div><div class="step-desc">対象全員に同時配信。送信後のクリック率・返信率が自動集計される。</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">配信シナリオ例</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">🌧️</div><div class="detail-text"><strong>梅雨の腰痛キャンペーン</strong>：「腰痛タグ×リピーター」に絞り込み →「梅雨で気圧が変わりやすい時期は腰痛が悪化しやすいです。今月限定で骨盤チェックをサービスしています」</div></div>
+        <div class="detail-item"><div class="detail-icon">🌸</div><div class="detail-text"><strong>産後ケアフォロー</strong>：「産後ケアタグ×来院2ヶ月以内」に絞り込み → 「産後の経過はいかがですか？骨盤の安定は3〜6ヶ月が重要です」</div></div>
+        <div class="detail-item"><div class="detail-icon">🎂</div><div class="detail-text"><strong>誕生月割引</strong>：誕生月の患者様に絞り込み → AIが「今月がお誕生月の〇〇さんへ、特別割引をご用意しました」を自動生成</div></div>
+        <div class="detail-item"><div class="detail-icon">📢</div><div class="detail-text"><strong>新メニュー告知</strong>：全患者様へ → 「ハリウッド式美容鍼の施術を開始しました。お顔のたるみ・しわでお悩みの方はぜひ」</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F8: AUTOMATION ===== -->
+<div class="feature" id="f8">
+  <div class="feature-hdr">
+    <div class="feature-num">8</div>
+    <div class="feature-icon">⚡</div>
+    <div class="feature-meta">
+      <div class="feature-title">オートメーション</div>
+      <div class="feature-tagline">「〇〇が起きたら△△をする」というルールを設定するだけ。あとはすべて自動。月38時間の業務削減を実現します。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">AI自動判断</span><span class="ftag ftag-green">24時間稼働</span><span class="ftag ftag-amber">月38h削減</span></div>
+    </div>
+  </div>
+
+  <div class="flow-title">稼働中の4つのオートメーション</div>
+  <div class="detail-list">
+    <div class="detail-item"><div class="detail-icon">📅</div><div class="detail-text"><strong>予約前日リマインド自動送信</strong><br>トリガー：予約日の前日18:00<br>アクション：「明日10:00のご予約です。川西能勢口駅東口から徒歩1分、OHMIビル6階です」をLINEで自動送信<br><strong>効果：当日キャンセル・無断欠席を大幅削減</strong></div></div>
+    <div class="detail-item"><div class="detail-icon">🏷️</div><div class="detail-text"><strong>症状タグ自動付与フロー</strong><br>トリガー：初回来院の予約確定時<br>アクション：AIが予約内容（「腰痛」「産後ケア」など）を解析して適切なタグを自動付与<br><strong>効果：手動でのタグ付け作業がゼロに</strong></div></div>
+    <div class="detail-item"><div class="detail-icon">💳</div><div class="detail-text"><strong>未入金自動リマインド</strong><br>トリガー：領収書発行から3日後・7日後（未払いの場合のみ）<br>アクション：「お支払いのお願い」＋Stripe決済リンクをLINEで自動送信<br><strong>効果：未収金の回収率が大幅向上、催促の電話ゼロ</strong></div></div>
+    <div class="detail-item"><div class="detail-icon">🌸</div><div class="detail-text"><strong>産後ケア専用フォロー</strong><br>トリガー：「産後の骨盤矯正」タグが付与されたとき<br>アクション：施術後2週間・1ヶ月・3ヶ月後に体調確認メッセージを自動送信<br><strong>効果：産後ケア患者様のリピート率向上・信頼感アップ</strong></div></div>
+  </div>
+</div>
+
+<!-- ===== F9: LP GENERATOR ===== -->
+<div class="feature" id="f9">
+  <div class="feature-hdr">
+    <div class="feature-num">9</div>
+    <div class="feature-icon">🪄</div>
+    <div class="feature-meta">
+      <div class="feature-title">AI LP生成</div>
+      <div class="feature-tagline">施術名・特徴・料金を入力するだけで、Claude AIが30秒でLINE内で最も効果的なランディングページを自動生成します。</div>
+      <div class="feature-tags"><span class="ftag ftag-purple">Claude AI搭載</span><span class="ftag ftag-green">30秒で生成</span><span class="ftag ftag-blue">CVR 14.4%</span></div>
+    </div>
+  </div>
+
+  <div class="flow-steps" style="margin-bottom:20px;">
+    <div class="flow-step highlight"><div class="flow-step-num">1</div><div><div class="flow-step-text">施術名・特徴・料金を入力</div><div class="flow-step-sub">フォームに入力するだけ</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">2</div><div><div class="flow-step-text">Claude AIがLPを自動生成</div><div class="flow-step-sub">約30秒</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">3</div><div><div class="flow-step-text">プレビューで確認・修正</div><div class="flow-step-sub">必要に応じて編集</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">4</div><div><div class="flow-step-text">「LINE配信に設定」ボタン</div><div class="flow-step-sub">対象患者様にLINEで送付</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">5</div><div><div class="flow-step-text">患者様がタップして予約完結</div><div class="flow-step-sub">LINE内で全て完了</div></div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">入力するだけの5項目</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">①</div><div class="step-content"><div class="step-title">施術・サービス名</div><div class="step-desc">例：「産後の骨盤矯正」「AXIS式根本改善整体」</div></div></div>
+        <div class="step-item"><div class="step-circle">②</div><div class="step-content"><div class="step-title">ターゲット患者様</div><div class="step-desc">例：「産後のママ、腰痛・尿もれでお悩みの方」</div></div></div>
+        <div class="step-item"><div class="step-circle">③</div><div class="step-content"><div class="step-title">施術の特徴（箇条書きOK）</div><div class="step-desc">例：「日本妊産婦整体協会認定院」「赤ちゃん連れOK」</div></div></div>
+        <div class="step-item"><div class="step-circle">④</div><div class="step-content"><div class="step-title">料金・特典（任意）</div><div class="step-desc">例：「¥5,500 / 初回カウンセリング無料」</div></div></div>
+        <div class="step-item"><div class="step-circle">⑤</div><div class="step-content"><div class="step-title">トーン</div><div class="step-desc">「やさしく親しみやすく」「プロフェッショナル」など</div><div class="step-result">あとはAIが全部書く</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">AIが生成するLPの内容</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">📝</div><div class="detail-text"><strong>キャッチコピー</strong>：患者様の悩みに刺さるタイトルをAIが考案。「産後のつらい腰痛・尿もれ、根本から解決します」</div></div>
+        <div class="detail-item"><div class="detail-icon">💬</div><div class="detail-text"><strong>共感文章</strong>：「出産後、腰が痛い、体型が戻らない…そんなお悩みを抱えていませんか？」</div></div>
+        <div class="detail-item"><div class="detail-icon">✅</div><div class="detail-text"><strong>特徴の箇条書き</strong>：入力した特徴を魅力的な文章に変換。「赤ちゃん連れOK」→「お子様連れでも安心のキッズスペース完備」</div></div>
+        <div class="detail-item"><div class="detail-icon">📲</div><div class="detail-text"><strong>CTAボタン</strong>：「LINEで今すぐ予約する →」ボタンを自動生成。タップで予約画面へ直結。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F10: PRODUCTS ===== -->
+<div class="feature" id="f10">
+  <div class="feature-hdr">
+    <div class="feature-num">10</div>
+    <div class="feature-icon">🛍️</div>
+    <div class="feature-meta">
+      <div class="feature-title">商品販売ページ（LINE内ショップ）</div>
+      <div class="feature-tagline">管理画面でメニューを登録すると、LINE公式アカウント内に販売ページが自動生成。患者様がLINEでタップして予約・決済まで完結します。</div>
+      <div class="feature-tags"><span class="ftag ftag-green">LINE内完結</span><span class="ftag ftag-blue">CVR 14.4%</span><span class="ftag ftag-amber">リッチメニュー連動</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">川西AXIS整体院のメニュー設定例</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">🦴</div><div class="detail-text"><strong>AXIS式根本改善整体</strong>：¥5,500（税込）<br>肩こり・腰痛・頭痛・顎関節症など。来院理由を管理画面に入力するだけで販売ページを自動生成。</div></div>
+        <div class="detail-item"><div class="detail-icon">🤰</div><div class="detail-text"><strong>産後の骨盤矯正</strong>：¥5,500（税込）<br>日本妊産婦整体協会認定院の特徴を自動表示。</div></div>
+        <div class="detail-item"><div class="detail-icon">👶</div><div class="detail-text"><strong>赤ちゃんの整体</strong>：¥5,500（税込）<br>対象年齢（2ヶ月〜2歳）などの説明文を自動配置。</div></div>
+        <div class="detail-item"><div class="detail-icon">💪</div><div class="detail-text"><strong>筋肉調整</strong>：¥2,200（税込）<br>最もお手軽なメニュー。新規患者様の入口として機能。</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">患者様の予約までの流れ</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">LINEのリッチメニューをタップ</div><div class="step-desc">「予約する」「施術メニュー」ボタンが表示される。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">メニュー一覧から施術を選ぶ</div><div class="step-desc">料金・説明文・特徴が表示されたページで選択。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">希望日時を選んで予約確定</div><div class="step-desc">カレンダーから空き枠を選択。完全LINE内で完結。</div></div></div>
+        <div class="step-item"><div class="step-circle">4</div><div class="step-content"><div class="step-title">Stripeで決済完了</div><div class="step-desc">クレジットカード情報を入力。領収書も自動発行。</div><div class="step-result">来院前に決済まで完結</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F11: PAYMENT ===== -->
+<div class="feature" id="f11">
+  <div class="feature-hdr">
+    <div class="feature-num">11</div>
+    <div class="feature-icon">💳</div>
+    <div class="feature-meta">
+      <div class="feature-title">請求・決済管理</div>
+      <div class="feature-tagline">Stripeと連携して、LINEで決済リンクを送るだけ。患者様はスマホから30秒でカード決済。入金確認・消込まで全自動です。</div>
+      <div class="feature-tags"><span class="ftag ftag-blue">Stripe連携</span><span class="ftag ftag-green">自動消込</span><span class="ftag ftag-amber">自動リマインド</span></div>
+    </div>
+  </div>
+
+  <div class="flow-steps" style="margin-bottom:20px;">
+    <div class="flow-step highlight"><div class="flow-step-num">1</div><div><div class="flow-step-text">施術後「決済リンク」ボタン</div><div class="flow-step-sub">金額・内容は自動入力済</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step ai-step"><div class="flow-step-num">2</div><div><div class="flow-step-text">Stripe決済リンクを自動生成</div><div class="flow-step-sub">数秒で作成</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">3</div><div><div class="flow-step-text">患者様のLINEに自動送付</div><div class="flow-step-sub">「お支払いはこちら」</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-step-num">4</div><div><div class="flow-step-text">患者様がスマホでカード決済</div><div class="flow-step-sub">30秒で完了</div></div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight"><div class="flow-step-num">5</div><div><div class="flow-step-text">入金確認・自動消込</div><div class="flow-step-sub">Webhook即時反映</div></div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">未払い自動リマインドの仕組み</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+3日</div><div class="step-content"><div class="step-title">1回目リマインド</div><div class="step-desc">「先日の施術のお支払いについてご確認をお願いします。決済リンク: [リンク]」を自動送信。</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">+7日</div><div class="step-content"><div class="step-title">2回目リマインド</div><div class="step-desc">「お支払いの確認ができておりません。ご不明な点はお気軽にご連絡ください」と再送。</div></div></div>
+        <div class="step-item"><div class="step-circle" style="font-size:9px;">完了</div><div class="step-content"><div class="step-title">入金確認で自動停止</div><div class="step-desc">Stripeで決済完了が確認されると自動でリマインドが止まる。</div><div class="step-result">催促の電話・確認作業ゼロ</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">対応している決済方法</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">💳</div><div class="detail-text"><strong>クレジットカード</strong>：VISA、Mastercard、JCB、AmexなどStripe対応の全カード。</div></div>
+        <div class="detail-item"><div class="detail-icon">🏦</div><div class="detail-text"><strong>銀行振込</strong>：Stripe経由での銀行振込にも対応。入金確認も自動。</div></div>
+        <div class="detail-item"><div class="detail-icon">📱</div><div class="detail-text"><strong>現金払い（手動消込）</strong>：現金での支払いは管理画面から手動で「入金済」に変更可能。</div></div>
+      </div>
+      <div class="note" style="margin-top:10px;"><div class="note-title">💡 患者様にとってのメリット</div>わざわざ現金を準備しなくてOK。LINEで送られてきたリンクをタップするだけで支払い完了。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F12: SUBSCRIPTION ===== -->
+<div class="feature" id="f12">
+  <div class="feature-hdr">
+    <div class="feature-num">12</div>
+    <div class="feature-icon">🔄</div>
+    <div class="feature-meta">
+      <div class="feature-title">定期券・回数券</div>
+      <div class="feature-tagline">月額定期プランや回数券をLINE内で完結。申込から毎月の自動引落・領収書発行まで全自動。安定した月次収益を作ります。</div>
+      <div class="feature-tags"><span class="ftag ftag-blue">Stripe定期課金</span><span class="ftag ftag-green">全自動引落</span><span class="ftag ftag-purple">継続率94%</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">定期会員になるまでの流れ</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">院長が「招待をLINEで送付」</div><div class="step-desc">管理画面から患者様を選んでプランを選択。LINEで招待メッセージと申込LPを送付。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">患者様がLINE内で申込</div><div class="step-desc">ページを開いてカード情報を入力するだけ。来院中に申込できる。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">翌月から自動引落スタート</div><div class="step-desc">毎月指定日にStripeが自動で課金。院長の対応不要。</div></div></div>
+        <div class="step-item"><div class="step-circle">4</div><div class="step-content"><div class="step-title">引落と同時に領収書を自動発行</div><div class="step-desc">毎月の領収書がLINEに自動送信。患者様も管理しやすい。</div><div class="step-result">毎月の作業ゼロで安定収益</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">川西AXIS整体院のプラン例</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">🦴</div><div class="detail-text"><strong>月4回プラン（骨盤矯正定期）</strong><br>¥19,800/月（通常¥22,000 → 10%OFF）<br>毎月4枠を優先予約。腰痛・肩こりを継続改善したい方向け。</div></div>
+        <div class="detail-item"><div class="detail-icon">👑</div><div class="detail-text"><strong>VIP月8回プラン</strong><br>¥38,500/月<br>月8回施術＋優先予約＋LINE相談無制限。最も重症・意識高い患者様向け。</div></div>
+        <div class="detail-item"><div class="detail-icon">🌸</div><div class="detail-text"><strong>産後ケア3ヶ月パック</strong><br>¥14,800/月×3ヶ月<br>産後集中ケアプログラム。日妊協認定院として推奨する通院ペース。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F13: SETTINGS ===== -->
+<div class="feature" id="f13">
+  <div class="feature-hdr">
+    <div class="feature-num">13</div>
+    <div class="feature-icon">⚙️</div>
+    <div class="feature-meta">
+      <div class="feature-title">設定</div>
+      <div class="feature-tagline">LINE・Stripe・Claude AIの連携と、インボイス対応に必要なT番号・院情報を設定します。初期設定は約30〜60分で完了。</div>
+      <div class="feature-tags"><span class="ftag ftag-blue">LINE API</span><span class="ftag ftag-green">Stripe</span><span class="ftag ftag-purple">Claude AI</span><span class="ftag ftag-amber">インボイス</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="flow-title">初期設定の3ステップ（所要時間 30〜60分）</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-circle">1</div><div class="step-content"><div class="step-title">院情報・T番号の登録</div><div class="step-desc">院名・住所・電話番号・適格請求書発行事業者のT番号を入力。以降、全領収書に自動記載。<br>川西AXIS整体院の場合：住所、072-759-3519など。</div></div></div>
+        <div class="step-item"><div class="step-circle">2</div><div class="step-content"><div class="step-title">LINE Messaging APIの連携</div><div class="step-desc">LINE Developersで取得したチャンネルID・シークレット・アクセストークンを入力。Webhook URLをLINE側に設定。<br>サポートが設定をサポートします。</div></div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-content"><div class="step-title">Stripeの連携</div><div class="step-desc">Stripeアカウントを作成してAPIキーを入力。Webhookを設定すると入金の自動消込が有効になる。</div><div class="step-result">これだけで全機能が使えるようになる</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="flow-title">各接続の役割</div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-icon">💬</div><div class="detail-text"><strong>LINE Messaging API</strong>：患者様からのLINEメッセージを受け取り・送信するための接続。AIの自動返信、ステップ配信、セグメント配信のすべてがここを経由する。</div></div>
+        <div class="detail-item"><div class="detail-icon">💳</div><div class="detail-text"><strong>Stripe</strong>：クレジットカード決済・定期課金・銀行振込を処理。入金確認（Webhook）で管理画面が自動更新される。</div></div>
+        <div class="detail-item"><div class="detail-icon">🤖</div><div class="detail-text"><strong>Claude AI（Anthropic）</strong>：LINEメッセージの解析・自動返信文生成・LP生成・セグメントメッセージ生成に使用。月のAPI使用量は管理画面でリアルタイム確認可能。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>川西AXIS整体院 × LINE AI CRM 機能説明書</strong><br>
+  デジタル化・AI導入補助金2026 対象ツール | 合同会社UMA<br>
+  ご不明な点はLINEまたはお電話でお気軽にお問い合わせください。
+</div>
+
+<script>
+function scrollTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
